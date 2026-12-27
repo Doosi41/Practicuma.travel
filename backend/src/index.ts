@@ -8,19 +8,21 @@ import { mapPointsRouter } from './routes/map-points.routes'
 import { contentRouter } from './routes/content.routes'
 import { partnerRequestsRouter } from './routes/partner-requests.routes'
 import { db } from './prisma/db'
-
+import { authRouter } from './routes/auth.routes'
+import { authGuard } from './auth/session'
 
 const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map( (item) => item.trim() ).filter(Boolean)
 if (allowedOrigins.length === 0) console.warn('Переменная пустая => CORS_ORIGINS пустой!')
 
 const PORT = process.env.PORT || 4000
 const app = express()
-app.use(cors({origin: allowedOrigins}))
+app.use(cors({origin: allowedOrigins, credentials: true}))
 app.use(express.json())
 app.use('/api/tours', toursRouter)
 app.use('/api/map-points', mapPointsRouter)
 app.use('/api/content', contentRouter)
 app.use('/api/partner-requests', partnerRequestsRouter)
+app.use('/api/auth', authGuard(allowedOrigins), authRouter)
 app.get('/api/health', (req, res) => {
     const timestamp = new Date().toISOString()
     res.json( {status : 'ok', timestamp})
