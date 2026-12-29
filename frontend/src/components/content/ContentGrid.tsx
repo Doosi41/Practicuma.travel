@@ -79,7 +79,7 @@ export function ContentGrid({ items, initialType = 'all' }: ContentGridProps) {
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-100">{t('contentPage.mixed')}</p>
           </div>
         </div>
-        <div className="masonry-grid columns-1 md:columns-2 xl:columns-3">
+        <div className="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredItems.map((item) => {
             const linkedTour = item.linkedTourId ? getTourById(tours, item.linkedTourId) : undefined;
             return <ContentCard key={item.id} item={item} linkedTourHref={linkedTour ? `/tours/${linkedTour.slug}` : undefined} />;

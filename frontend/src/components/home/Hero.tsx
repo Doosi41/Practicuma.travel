@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, CalendarDays, MapPinned, Search, Users2 } from 'lucide-react';
 
 import { useSitePreferences } from '@/components/preferences/SitePreferencesProvider';
@@ -17,6 +17,10 @@ const destinationOptions = {
 } as const;
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '28%']);
   const router = useRouter();
   const { locale, t } = useSitePreferences();
   const destinations = useMemo(() => destinationOptions[locale], [locale]);
@@ -31,10 +35,12 @@ export function Hero() {
   }, [destination, destinations]);
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden -mt-20">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
+    <section ref={sectionRef} className="relative flex min-h-screen items-center overflow-hidden -mt-20">
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-[42%] bottom-0 bg-cover bg-center"
         style={{
+          y: prefersReducedMotion ? 0 : backgroundY,
           backgroundImage:
             "url('https://images.unsplash.com/photo-1588917085474-bc41e9f8d9b0?auto=format&fit=crop&fm=jpg&q=80&w=2000')"
         }}
