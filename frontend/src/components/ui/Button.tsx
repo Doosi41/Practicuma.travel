@@ -37,7 +37,7 @@ export const buttonStyles = ({
   className?: string;
 }) =>
   cn(
-    'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-60',
+    'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,border-color,color,filter,opacity,box-shadow] duration-300 ease-in-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-60',
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && 'w-full',

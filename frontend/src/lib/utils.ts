@@ -178,7 +178,7 @@ export const parseTourSearchParams = (params: Record<string, string | string[] |
     groupSize: groupSize ?? defaults.groupSize,
     rating: rating === '4' || rating === '4.5' ? rating : '',
     sort: sort === 'price-asc' || sort === 'price-desc' || sort === 'rating' ? sort : defaults.sort,
-    page: Number.isFinite(page) && page > 0 ? page : defaults.page,
+    page: Number.isSafeInteger(page) && page > 0 ? page : defaults.page,
     query: query?.trim() ?? defaults.query,
     date: date?.trim() ?? defaults.date,
     people: Number.isFinite(people) && people > 0 ? people : defaults.people
