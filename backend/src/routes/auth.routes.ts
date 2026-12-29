@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
-import * as argon2 from 'argon2'
+import * as argon2 from '@node-rs/argon2'
 import { db } from '../prisma/db'
 import {
   startSession,

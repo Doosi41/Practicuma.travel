@@ -21,8 +21,20 @@ export function Hero() {
   const { locale, t } = useSitePreferences();
   const destinations = useMemo(() => destinationOptions[locale], [locale]);
   const [destination, setDestination] = useState<string>(destinations[0]);
-  const [date, setDate] = useState('2026-06-14');
+  const [date, setDate] = useState('');
+  const [today, setToday] = useState('');
   const [people, setPeople] = useState(2);
+
+  useEffect(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const value = `${year}-${month}-${day}`;
+
+    setToday(value);
+    setDate(value);
+    }, []);
 
   useEffect(() => {
     if (!destinations.some((item) => item === destination)) {
@@ -121,6 +133,7 @@ export function Hero() {
               <span className="block text-xs uppercase tracking-[0.18em] text-white/50">{t('home.dates')}</span>
               <input
                 type="date"
+                min={today}
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
                 className="w-full bg-transparent text-sm font-semibold text-white"
