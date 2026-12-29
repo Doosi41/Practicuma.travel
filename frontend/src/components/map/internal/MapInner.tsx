@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
-import L, { type DivIcon, type Map as LeafletMap, type Marker } from 'leaflet';
+import L, { type DivIcon, type Marker } from 'leaflet';
 import 'leaflet.markercluster';
 import { MapContainer, ScaleControl, TileLayer, ZoomControl, useMap } from 'react-leaflet';
 
@@ -71,7 +71,6 @@ function MarkersLayer({
 
   useEffect(() => {
     const clusterGroup = L.markerClusterGroup({
-      chunkedLoading: true,
       showCoverageOnHover: false,
       spiderfyOnMaxZoom: true
     });
@@ -79,7 +78,7 @@ function MarkersLayer({
     markersRef.current = {};
 
     const validPoints = points.filter((v) => Number.isFinite(v.coordinates?.lat) && Number.isFinite(v.coordinates?.lng) && (v.coordinates.lat !== 0 || v.coordinates.lng !== 0))
-    validPoints.forEach((point) => {
+    const markers = validPoints.map((point) => {
       const relatedTour = point.tourId ? getTourById(tours, point.tourId) : undefined;
       const marker = L.marker([point.coordinates.lat, point.coordinates.lng], {
         icon: createMarkerIcon(point.type)
@@ -90,76 +89,50 @@ function MarkersLayer({
         className: 'travel-popup'
       });
       marker.on('click', () => onPointSelect?.(point));
-      clusterGroup.addLayer(marker);
       markersRef.current[point.id] = marker;
+      return marker;
     });
 
     clusterGroupRef.current = clusterGroup;
     map.addLayer(clusterGroup);
+    clusterGroup.addLayers(markers);
 
     return () => {
-      if (map.hasLayer(clusterGroup))
-      
       map.removeLayer(clusterGroup);
+      clusterGroupRef.current = null;
+      markersRef.current = {};
     };
   }, [map, onPointSelect, points]);
 
   useEffect(() => {
-    if (!selectedPointId) {
-      return;
-    }
+    const clusterGroup = clusterGroupRef.current;
+    const marker = selectedPointId ? markersRef.current[selectedPointId] : undefined;
 
-    const marker = markersRef.current[selectedPointId];
-    const point = points.find((item) => item.id === selectedPointId);
+    if (!clusterGroup || !marker || marker.isPopupOpen()) return;
 
-    if (!marker || !point) {
-      return;
-    }
-
-    map.flyTo([point.coordinates.lat, point.coordinates.lng], Math.max(map.getZoom(), 9), {
-      animate: true,
-      duration: 1.15
+    let cancelled = false;
+    clusterGroup.zoomToShowLayer(marker, () => {
+      if (!cancelled) marker.openPopup();
     });
 
-    setTimeout(() => {
-      clusterGroupRef.current?.zoomToShowLayer(marker, () => marker.openPopup());
-    }, 250);
-  }, [map, points, selectedPointId]);
-
-  return null;
-}
-
-function MapBridge({ selectedPointId, points }: Pick<MapInnerProps, 'selectedPointId' | 'points'>) {
-  const map = useMap();
-  const previousPointRef = useRef<string | null | undefined>(selectedPointId);
-
-  useEffect(() => {
-    if (previousPointRef.current === selectedPointId || !selectedPointId) {
-      return;
-    }
-
-    const point = points.find((item) => item.id === selectedPointId);
-    if (point) {
-      map.flyTo([point.coordinates.lat, point.coordinates.lng], 9, { duration: 1 });
-    }
-
-    previousPointRef.current = selectedPointId;
-  }, [map, points, selectedPointId]);
+    return () => {
+      cancelled = true;
+    };
+  }, [points, selectedPointId]);
 
   return null;
 }
 
 export function MapInner({ points, selectedPointId, onPointSelect, className, simplified = false }: MapInnerProps) {
-  const center = useMemo<[number, number]>(() => [41.2044, 74.7661], []);
 
   return (
     <div className={className}>
       <MapContainer
-        center={center}
+        center={[41.2044, 74.7661]}
         zoom={7}
         zoomControl={false}
         className="h-full min-h-[400px] w-full rounded-[2rem]"
-        scrollWheelZoom
+        scrollWheelZoom={!simplified}
       >
         <TileLayer
           attribution='&copy; OpenStreetMap contributors | Practicuma Travel'
@@ -168,7 +141,6 @@ export function MapInner({ points, selectedPointId, onPointSelect, className, si
         {!simplified ? <ZoomControl position="topright" /> : null}
         <ScaleControl position="bottomleft" metric imperial={false} />
         <MarkersLayer points={points} selectedPointId={selectedPointId} onPointSelect={onPointSelect} />
-        <MapBridge selectedPointId={selectedPointId} points={points} />
       </MapContainer>
     </div>
   );
