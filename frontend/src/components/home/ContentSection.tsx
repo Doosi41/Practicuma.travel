@@ -27,7 +27,7 @@ export function ContentSection({ items }: { items: ContentItem[] }) {
           const linkedTour = item.linkedTourId ? getTourById(tours, item.linkedTourId) : undefined;
           return (
             <div key={item.id} className="w-[340px] flex-none">
-              <ContentCard item={item} linkedTourHref={linkedTour ? `/tours/${linkedTour.slug}` : undefined} />
+              <ContentCard item={item} linkedTourHref={linkedTour ? `/tours/detail/?slug=${encodeURIComponent(linkedTour.slug)}` : undefined} />
             </div>
           );
         })}

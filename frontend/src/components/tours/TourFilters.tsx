@@ -57,7 +57,7 @@ export function TourFilters({
         <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">{t('tours.category')}</h4>
         <div className="space-y-2">
           {(
-            ['burning', 'weekend', 'kyrgyzstan', 'trekking', 'cultural'] as Tour['category'][]
+            ['burning', 'weekend', 'kyrgyzstan', 'trekking', 'cultural', 'international'] as Tour['category'][]
           ).map((category) => {
             const active = filters.category.includes(category);
             return (

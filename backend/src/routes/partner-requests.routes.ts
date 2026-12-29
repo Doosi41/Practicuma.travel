@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { db } from '../prisma/db'
+import { requireAdmin } from './require-admin'
 
 export const partnerRequestsRouter = Router()
 
@@ -24,7 +25,7 @@ partnerRequestsRouter.post('/', async (req, res) => {
     }
 })
 
-partnerRequestsRouter.get('/', async (req, res) => {
+partnerRequestsRouter.get('/', requireAdmin, async (req, res) => {
     try {
         const resultsRequest = await db.orm.public.PartnerRequest
             .orderBy((t) => t.submittedAt.desc())

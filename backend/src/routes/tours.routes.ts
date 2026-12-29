@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { requireAdmin } from './require-admin'
 import { getAllTours, getTourBySlug, syncTours} from '../services/tour-sync.service'
 import { syncPracticumaTours } from '../services/practicuma.service'
 
@@ -23,7 +24,7 @@ toursRouter.get('/', async (req, res) => {
             if (rawPrice) {
                 const limit = Number(rawPrice)
                 if (Number.isFinite(limit)&&  limit >= 0 ) {
-                    result = result.filter((item) => item.price !== undefined && item.price <= limit)
+                    result = result.filter((item) => item.price != null && item.price <= limit)
                 }
             }
         }
@@ -53,7 +54,7 @@ toursRouter.get('/:slug', async (req, res) => {
     }
 })
 
-toursRouter.post('/sync', async (req, res) => {
+toursRouter.post('/sync', requireAdmin, async (req, res) => {
     if (!Array.isArray(req.body)) 
         return res.status(400).json({error: 'Ожидается массив туров'})
     try {
@@ -66,16 +67,13 @@ toursRouter.post('/sync', async (req, res) => {
 
 })
 
-toursRouter.post('/sync-practicuma', async (req, res) => {
-    const token = req.header('X-Secret-Key')
-    const key = process.env.ADMIN_SECRET
-    if (!key || token !== key) return res.status(403).json({error: 'Ключ неверный'})
+toursRouter.post('/sync-practicuma', requireAdmin, async (req, res) => {
     try {
         const result = await syncPracticumaTours()
         res.status(200).json(result)
     } catch (error) {
         console.error(error)
-        res.status(500).json({error: 'Ожидается массив туров или JSON'})
+        res.status(500).json({error: 'Не удалось синхронизировать туры'})
     
     }
 })

@@ -2,10 +2,10 @@ export interface Tour {
   id: string;
   title: string;
   slug: string;
-  category: 'burning' | 'weekend' | 'kyrgyzstan' | 'trekking' | 'cultural';
+  category: 'burning' | 'weekend' | 'kyrgyzstan' | 'trekking' | 'cultural' | 'international';
   description: string;
   shortDescription: string;
-  price: number;
+  price: number | null;
   currency: 'KGS' | 'USD';
   duration: string;
   difficulty: 'easy' | 'medium' | 'hard';

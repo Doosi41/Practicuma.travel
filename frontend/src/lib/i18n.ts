@@ -518,21 +518,24 @@ export const tourCategoryLabelsByLocale: Record<Locale, Record<Tour['category'],
     weekend: 'Выходные',
     kyrgyzstan: 'Кыргызстан',
     trekking: 'Треккинг',
-    cultural: 'Культурные'
+    cultural: 'Культурные',
+    international: 'Зарубежные'
   },
   ky: {
     burning: 'Ысык сунуштар',
     weekend: 'Дем алыш',
     kyrgyzstan: 'Кыргызстан',
     trekking: 'Треккинг',
-    cultural: 'Маданий'
+    cultural: 'Маданий',
+    international: 'Чет өлкө'
   },
   en: {
     burning: 'Hot deals',
     weekend: 'Weekend',
     kyrgyzstan: 'Kyrgyzstan',
     trekking: 'Trekking',
-    cultural: 'Cultural'
+    cultural: 'Cultural',
+    international: 'International'
   }
 };
 
@@ -644,14 +647,17 @@ export const contentTypeLabelsByLocale: Record<Locale, Record<'all' | ContentIte
   en: { all: 'All', video: 'Videos', blog: 'Blogs', 'ai-route': 'AI routes' }
 };
 
-export const formatCurrencyByLocale = (amount: number, currency: Tour['currency'], locale: Locale) => {
-  if (currency === 'USD') {
-    return new Intl.NumberFormat(localeIntlMap[locale], {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0
-    }).format(amount);
+export const formatCurrencyByLocale = (amount: number | null, currency: string, locale: Locale) => {
+  if (amount === null || amount === undefined)
+    return { ru: 'По запросу', ky: 'Суроо боюнча', en: 'On request' }[locale];
+  if (currency !== 'KGS' ) {
+    try {
+      return new Intl.NumberFormat(localeIntlMap[locale], { style: 'currency', currency }).format(amount)
+    } catch {
+      return `${amount} ${currency}`
+    }
   }
+
 
   const unit = locale === 'en' ? 'som' : 'сом';
   return `${new Intl.NumberFormat(localeIntlMap[locale]).format(amount)} ${unit}`;

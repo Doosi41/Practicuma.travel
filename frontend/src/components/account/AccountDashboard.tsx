@@ -30,7 +30,7 @@ export function AccountDashboard() {
   const stats = useMemo(
     () => ({
       bookings: bookings.length,
-      total: bookings.reduce((sum, item) => sum + item.total, 0)
+      total: bookings.reduce((sum, item) => sum + (item.total ?? 0), 0)
     }),
     [bookings]
   );

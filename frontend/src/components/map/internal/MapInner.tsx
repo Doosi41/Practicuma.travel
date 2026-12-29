@@ -85,7 +85,7 @@ function MarkersLayer({
         icon: createMarkerIcon(point.type)
       });
 
-      marker.bindPopup(getPopupMarkup(point, relatedTour ? `/tours/${relatedTour.slug}` : undefined), {
+      marker.bindPopup(getPopupMarkup(point, relatedTour ? `/tours/detail/?slug=${encodeURIComponent(relatedTour.slug)}`: undefined), {
         closeButton: false,
         className: 'travel-popup'
       });

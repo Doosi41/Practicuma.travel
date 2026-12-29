@@ -314,7 +314,7 @@ export function FloatingAIAssistant() {
                         <div className="mt-3 flex items-center justify-between gap-3">
                           <span className="line-clamp-1 text-xs text-slate-500">{item.shortDescription}</span>
                           <Link
-                            href={`/tours/${item.slug}`}
+                            href={`/tours/detail/?slug=${encodeURIComponent(item.slug)}`}
                             onClick={() => setOpen(false)}
                             className="shrink-0 text-xs font-semibold text-primary transition hover:opacity-80"
                           >

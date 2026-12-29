@@ -11,7 +11,8 @@ const categoryLabels: Record<Tour['category'], string> = {
   weekend: 'туры выходного дня',
   kyrgyzstan: 'многодневные туры по Кыргызстану',
   trekking: 'треккинг',
-  cultural: 'культурные поездки'
+  cultural: 'культурные поездки',
+  international: 'зарубежные'
 };
 
 const difficultyLabels: Record<Tour['difficulty'], string> = {
@@ -77,7 +78,8 @@ const categoryKeywords: Record<Tour['category'], string[]> = {
   weekend: ['выходн', 'коротк', '2 дня', '3 дня', 'одноднев'],
   kyrgyzstan: ['кыргызстан', 'автотур', 'экспедиция', 'регион'],
   trekking: ['трек', 'поход', 'горы', 'пик', 'маршрут'],
-  cultural: ['культура', 'история', 'юрта', 'кочевники', 'город']
+  cultural: ['культура', 'история', 'юрта', 'кочевники', 'город'],
+  international: ['за границей', 'заграница']
 };
 
 const difficultyKeywords: Record<Tour['difficulty'], string[]> = {
@@ -205,8 +207,8 @@ export const resolveAIPreferences = (request: AIRecommendationRequest): Resolved
 const countKeywordMatches = (haystack: string, keywords: string[]) =>
   keywords.reduce((count, keyword) => count + (haystack.includes(keyword) ? 1 : 0), 0);
 
-const scoreBudget = (price: number, budget: number | null) => {
-  if (!budget) {
+const scoreBudget = (price: number | null, budget: number | null) => {
+  if (!budget || price === null) {
     return 0;
   }
 
@@ -346,8 +348,8 @@ export const rankToursForAI = (items: Tour[], preferences: ResolvedAIPreferences
     .sort((left, right) => right.score - left.score);
 };
 
-const formatBudgetFragment = (budget: number | null, price: number) => {
-  if (!budget) {
+const formatBudgetFragment = (budget: number | null, price: number | null) => {
+  if (!budget || price === null) {
     return null;
   }
 

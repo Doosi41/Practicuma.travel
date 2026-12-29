@@ -835,7 +835,7 @@ export function AIAssistant() {
 
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                         <p className="text-sm text-slate-500">{item.shortDescription}</p>
-                        <Link href={`/tours/${item.slug}`} className={buttonStyles({ variant: 'primary', size: 'sm' })}>
+                        <Link href={`/tours/detail/?slug=${encodeURIComponent(item.slug)}`} className={buttonStyles({ variant: 'primary', size: 'sm' })}>
                           {content.openTour}
                         </Link>
                       </div>
