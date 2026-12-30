@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-'use client';
-
-import { ToursExplorer } from '@/components/tours/ToursExplorer';
-import type { Tour } from '@/lib/types';
-
-export default function ToursClient({ tours }: { tours: Tour[] }) {
-  return <ToursExplorer tours={tours} />;
-=======
 'use client'
 
 import { useState, useEffect } from 'react'
@@ -36,5 +27,4 @@ export default function ToursClient()  {
 
     return <ToursExplorer tours={tours} initialFilters={initialFilters} />
 
->>>>>>> team/main
 }

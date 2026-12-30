@@ -281,7 +281,6 @@ export function FloatingAIAssistant() {
               </button>
             </div>
 
-<<<<<<< HEAD
             <div ref={scrollRef} className="flex max-h-[60vh] flex-1 flex-col gap-4 overflow-y-auto bg-slate-50/80 px-4 py-4 dark:bg-slate-950/60">
               {messages.map((message) => (
                 <div key={message.id} className={cn('flex', message.role === 'user' ? 'justify-end' : 'justify-start')}>
@@ -301,38 +300,6 @@ export function FloatingAIAssistant() {
                           <article
                             key={item.tourId}
                             className="rounded-[1.25rem] border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950"
-=======
-                {message.recommendations?.length ? (
-                  <div className="mt-4 space-y-3">
-                    {message.recommendations.slice(0, 3).map((item, index) => (
-                      <article
-                        key={item.tourId}
-                        className="rounded-[1.25rem] border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <Badge variant="primary">#{index + 1}</Badge>
-                              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">{item.duration}</span>
-                            </div>
-                            <h4 className="mt-2 font-bold text-slate-900 dark:text-white">{item.title}</h4>
-                            <p className="mt-1 text-xs text-slate-500">{item.location}</p>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400">{content.price}</p>
-                            <p className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
-                              {formatCurrencyByLocale(item.price, item.currency, locale)}
-                            </p>
-                          </div>
-                        </div>
-                        <p className="mt-3 text-xs leading-5 text-slate-600 dark:text-slate-300">{item.reason}</p>
-                        <div className="mt-3 flex items-center justify-between gap-3">
-                          <span className="line-clamp-1 text-xs text-slate-500">{item.shortDescription}</span>
-                          <Link
-                            href={`/tours/detail/?slug=${encodeURIComponent(item.slug)}`}
-                            onClick={() => setOpen(false)}
-                            className="shrink-0 text-xs font-semibold text-primary transition hover:opacity-80"
->>>>>>> team/main
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div>
@@ -354,7 +321,7 @@ export function FloatingAIAssistant() {
                             <div className="mt-3 flex items-center justify-between gap-3">
                               <span className="line-clamp-1 text-xs text-slate-500">{item.shortDescription}</span>
                               <Link
-                                href={`/tours/${item.slug}`}
+                                href={`/tours/detail/?slug=${encodeURIComponent(item.slug)}`}
                                 onClick={() => setOpen(false)}
                                 className="shrink-0 text-xs font-semibold text-primary transition hover:opacity-80"
                               >

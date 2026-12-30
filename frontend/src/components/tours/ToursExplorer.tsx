@@ -24,10 +24,9 @@ import {
 } from '@/lib/utils';
 import { formatReadableDateByLocale, sortLabelsByLocale } from '@/lib/i18n';
 
-const TOURS_PER_PAGE = 9;
-
 interface ToursExplorerProps {
   tours: Tour[];
+  initialFilters: TourFilterState;
 }
 
 function FilterDrawer({
@@ -77,25 +76,26 @@ function FilterDrawer({
   );
 }
 
-export function ToursExplorer({ tours }: ToursExplorerProps) {
+export function ToursExplorer({ tours, initialFilters }: ToursExplorerProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const { locale, t } = useSitePreferences();
   const filters = useMemo(
-    () => parseTourSearchParams(Object.fromEntries(searchParams.entries())),
-    [searchParams]
+    () => parseTourSearchParams(Object.fromEntries(searchParams.entries())) || initialFilters,
+    [initialFilters, searchParams]
   );
   const counts = useMemo(() => getCategoryCounts(tours), [tours]);
   const filteredTours = useMemo(() => filterTours(tours, filters), [filters, tours]);
   const sortedTours = useMemo(() => sortTours(filteredTours, filters.sort), [filteredTours, filters.sort]);
-  const totalPages = Math.max(1, Math.ceil(sortedTours.length / TOURS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(sortedTours.length / 9));
   const page = Math.min(filters.page, totalPages);
-  const pageTours = paginate(sortedTours, page, TOURS_PER_PAGE);
+  const pageTours = useMemo(() => paginate(sortedTours, page, 9), [sortedTours, page]);
 
   const updateFilters = (updater: (current: TourFilterState) => TourFilterState) => {
     const next = updater(filters);
-    const query = buildTourQueryString(next);
+    const safeNext = { ...next, page: Math.max(1, next.page) };
+    const query = buildTourQueryString(safeNext);
     router.replace(query ? `/tours?${query}` : '/tours', { scroll: false });
   };
 
