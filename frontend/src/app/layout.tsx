@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { FloatingAIAssistant } from '@/components/ai/FloatingAIAssistant';
+import { YandexMetrika } from '@/components/analytics/YandexMetrika';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -39,6 +40,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <FloatingAIAssistant />
           </AuthProvider>
         </SitePreferencesProvider>
+
+        <YandexMetrika />
+<noscript
+  dangerouslySetInnerHTML={{
+    __html:
+      '<div><img src="https://mc.yandex.ru/watch/116158456" style="position:absolute; left:-9999px;" alt="" /></div>'
+  }}
+/>
       </body>
     </html>
   );
