@@ -18,15 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-<<<<<<< HEAD
-  StorageHashBase<'c13a60c1da94ea940806410080161f9555da6383d4bca8bfb8bceeb0a71a9eed'>;
-export type ExecutionHash =
-  ExecutionHashBase<'ab90beed3a041396d97be265b4d6cf349c1ed11853a3b1b1425efe1743dc326f'>;
-=======
   StorageHashBase<'1e952618cf3b67febb50203c97a1811810dbc883c3feebac78bcbf73311a1416'>;
 export type ExecutionHash =
   ExecutionHashBase<'e31eabf8d3c1a82b51040c926ac603f5218ed11d2cc85ffc46886194ae0f1766'>;
->>>>>>> team/main
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -321,8 +315,6 @@ export namespace Models {
     submittedAt: FieldOutputTypes['public']['PartnerRequest']['submittedAt'];
     readonly [RelationKeys]?: never;
   };
-<<<<<<< HEAD
-=======
   export type public_Session = {
     createdAt: FieldOutputTypes['public']['Session']['createdAt'];
     expiresAt: FieldOutputTypes['public']['Session']['expiresAt'];
@@ -331,7 +323,6 @@ export namespace Models {
     user: public_User;
     readonly [RelationKeys]?: 'user';
   };
->>>>>>> team/main
   export type public_Tour = {
     category: FieldOutputTypes['public']['Tour']['category'];
     createdAt: FieldOutputTypes['public']['Tour']['createdAt'];
@@ -383,13 +374,9 @@ export namespace Models {
 export declare const models: {
   public: {
     PartnerRequest: Models.public_PartnerRequest;
-<<<<<<< HEAD
-    Tour: Models.public_Tour;
-=======
     Session: Models.public_Session;
     Tour: Models.public_Tour;
     User: Models.public_User;
->>>>>>> team/main
   };
 };
 
@@ -819,13 +806,9 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'PartnerRequest';
     };
-<<<<<<< HEAD
-    readonly Tour: { readonly namespace: 'public' & NamespaceId; readonly model: 'Tour' };
-=======
     readonly Session: { readonly namespace: 'public' & NamespaceId; readonly model: 'Session' };
     readonly Tour: { readonly namespace: 'public' & NamespaceId; readonly model: 'Tour' };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
->>>>>>> team/main
   };
   readonly domain: {
     readonly namespaces: {
@@ -1238,8 +1221,6 @@ type ContractBase = Omit<
             readonly entry: 'Tour';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
-<<<<<<< HEAD
-=======
           };
         },
         {
@@ -1248,7 +1229,6 @@ type ContractBase = Omit<
             readonly entry: 'User';
             readonly field: 'id';
             readonly namespace: 'public';
->>>>>>> team/main
           };
         },
       ];

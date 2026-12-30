@@ -7,24 +7,18 @@
     "PartnerRequest": {
       "model": "PartnerRequest",
       "namespace": "public"
-<<<<<<< HEAD
-=======
     },
     "Session": {
       "model": "Session",
       "namespace": "public"
->>>>>>> team/main
     },
     "Tour": {
       "model": "Tour",
       "namespace": "public"
-<<<<<<< HEAD
-=======
     },
     "User": {
       "model": "User",
       "namespace": "public"
->>>>>>> team/main
     }
   },
   "domain": {
@@ -706,14 +700,6 @@
             },
             "Session": {
               "columns": {
-<<<<<<< HEAD
-                "category": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-=======
->>>>>>> team/main
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -725,8 +711,6 @@
                   "typeParams": {
                     "precision": 3
                   }
-<<<<<<< HEAD
-=======
                 },
                 "expiresAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -740,7 +724,6 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
->>>>>>> team/main
                 },
                 "userId": {
                   "codecId": "pg/text@1",
@@ -1070,17 +1053,10 @@
         "kind": "postgres-schema"
       }
     },
-<<<<<<< HEAD
-    "storageHash": "c13a60c1da94ea940806410080161f9555da6383d4bca8bfb8bceeb0a71a9eed"
-  },
-  "execution": {
-    "executionHash": "ab90beed3a041396d97be265b4d6cf349c1ed11853a3b1b1425efe1743dc326f",
-=======
     "storageHash": "1e952618cf3b67febb50203c97a1811810dbc883c3feebac78bcbf73311a1416"
   },
   "execution": {
     "executionHash": "e31eabf8d3c1a82b51040c926ac603f5218ed11d2cc85ffc46886194ae0f1766",
->>>>>>> team/main
     "mutations": {
       "defaults": [
         {
@@ -1124,8 +1100,6 @@
             "entry": "Tour",
             "field": "updatedAt",
             "namespace": "public"
-<<<<<<< HEAD
-=======
           }
         },
         {
@@ -1137,7 +1111,6 @@
             "entry": "User",
             "field": "id",
             "namespace": "public"
->>>>>>> team/main
           }
         }
       ]

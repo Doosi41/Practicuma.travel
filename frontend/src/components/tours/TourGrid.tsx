@@ -16,11 +16,7 @@ export function TourGrid({ tours }: TourGridProps) {
   const { t } = useSitePreferences();
 
   return (
-<<<<<<< HEAD
-    <div className="grid auto-rows-fr grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
-=======
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
->>>>>>> team/main
+    <div className="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
       {tours.map((tour) => (
         <TourCard key={tour.id} tour={tour} />
       ))}
