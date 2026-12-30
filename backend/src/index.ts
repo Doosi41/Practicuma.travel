@@ -10,9 +10,14 @@ import { mapPointsRouter } from './routes/map-points.routes'
 import { contentRouter } from './routes/content.routes'
 import { partnerRequestsRouter } from './routes/partner-requests.routes'
 import { db } from './prisma/db'
+<<<<<<< HEAD
+
+
+=======
 import { authRouter } from './routes/auth.routes'
 import { authGuard } from './auth/session'
 
+>>>>>>> team/main
 const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map( (item) => item.trim() ).filter(Boolean)
 if (allowedOrigins.length === 0) console.warn('Переменная пустая => CORS_ORIGINS пустой!')
 
@@ -21,7 +26,11 @@ const staticDir = process.env.STATIC_DIR || path.resolve(__dirname, '..', '..', 
 if (!fs.existsSync(staticDir)) console.warn('папка статики не найдена', staticDir)
 else console.log('все отлично, папка на месте', staticDir)
 const app = express()
+<<<<<<< HEAD
+app.use(cors({origin: allowedOrigins}))
+=======
 app.use(cors({origin: allowedOrigins, credentials: true}))
+>>>>>>> team/main
 app.use(express.json())
 app.use('/api/tours', toursRouter)
 app.use('/api/map-points', mapPointsRouter)
@@ -37,6 +46,8 @@ app.use('/api', (req: Request, res: Response ) => {
     res.json( {error: 'Маршрут не найден'} )
 })
 
+<<<<<<< HEAD
+=======
 app.use(express.static(staticDir))
 const notFoundPage = path.join(staticDir, '404.html')
 app.use((req: Request, res: Response) => { 
@@ -46,6 +57,7 @@ app.use((req: Request, res: Response) => {
         return res.status(404).type('text/plain').send('404 Not Found')
     res.status(404).sendFile('404.html', { root: staticDir })
 })
+>>>>>>> team/main
 function isInvalidJsonBodyError(err: unknown): err is SyntaxError & { status: number; body: string } {
     if (err instanceof SyntaxError){
         return 'status' in err && err.status === 400 && 'body' in err

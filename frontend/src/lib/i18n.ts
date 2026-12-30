@@ -31,6 +31,7 @@ export const messages = {
       menu: 'Открыть мобильное меню'
     },
     controls: {
+      backToTop: 'Наверх',
       themeLight: 'Светлая тема',
       themeDark: 'Тёмная тема',
       language: 'Язык'
@@ -110,6 +111,13 @@ export const messages = {
         'Три опоры продукта: контент создаёт спрос, платформа направляет пользователя, монетизация превращает интерес в реальные поездки.'
     },
     tours: {
+      empty: 'Ничего не найдено. Попробуйте изменить фильтры.',
+      pagination: 'Страницы каталога',
+      previousPage: 'Назад',
+      nextPage: 'Вперёд',
+      adTitle: 'Здесь могла быть ваша реклама',
+      adContact: 'Обсудить размещение',
+      adClose: 'Закрыть',
       catalog: 'Каталог',
       toursTitle: 'Туры по Кыргызстану',
       toursDescription:
@@ -190,6 +198,7 @@ export const messages = {
       menu: 'Мобилдик менюну ачуу'
     },
     controls: {
+      backToTop: 'Өйдө',
       themeLight: 'Жарык тема',
       themeDark: 'Караңгы тема',
       language: 'Тил'
@@ -267,6 +276,13 @@ export const messages = {
         'Үч таяныч: контент суроо-талап жаратат, платформа багыттайт, монетизация кызыгууну реалдуу сапарга айлантат.'
     },
     tours: {
+      empty: 'Эч нерсе табылган жок. Чыпкаларды өзгөртүп көрүңүз.',
+      pagination: 'Каталогдун барактары',
+      previousPage: 'Артка',
+      nextPage: 'Алга',
+      adTitle: 'Бул жерде сиздин жарнамаңыз болушу мүмкүн',
+      adContact: 'Жарнама жайгаштырууну талкуулоо',
+      adClose: 'Жабуу',
       catalog: 'Каталог',
       toursTitle: 'Кыргызстан боюнча турлар',
       toursDescription:
@@ -346,6 +362,7 @@ export const messages = {
       menu: 'Open mobile menu'
     },
     controls: {
+      backToTop: 'Back to top',
       themeLight: 'Light mode',
       themeDark: 'Dark mode',
       language: 'Language'
@@ -425,6 +442,13 @@ export const messages = {
         'Three pillars: content creates demand, the platform guides the traveler, and monetization turns interest into real trips.'
     },
     tours: {
+      empty: 'No tours found. Try changing the filters.',
+      pagination: 'Catalog pages',
+      previousPage: 'Previous',
+      nextPage: 'Next',
+      adTitle: 'Your ad could be here',
+      adContact: 'Discuss a placement',
+      adClose: 'Close',
       catalog: 'Catalog',
       toursTitle: 'Tours across Kyrgyzstan',
       toursDescription:

@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { ChevronUp } from 'lucide-react';
 
 import { KyrgyzstanMap } from '@/components/map/KyrgyzstanMap';
+import { useSitePreferences } from '@/components/preferences/SitePreferencesProvider';
 import { MapSidebar } from '@/components/map/MapSidebar';
 import type { MapPointRecord } from '@/lib/types';
 
@@ -13,11 +14,15 @@ interface MapExplorerProps {
 }
 
 export function MapExplorer({ points }: MapExplorerProps) {
-  const [selectedPointId, setSelectedPointId] = useState<string | null>(points[0]?.id ?? null);
+  const { t } = useSitePreferences();
+  const [selectedPointId, setSelectedPointId] = useState<string | null>(null);
+  const selectPoint = useCallback((point: MapPointRecord) => {
+    setSelectedPointId(point.id);
+  }, []);
   const [selectedType, setSelectedType] = useState<'all' | MapPointRecord['type']>('all');
   const [selectedRegion, setSelectedRegion] = useState('');
   const [search, setSearch] = useState('');
-  const [mobileOpen, setMobileOpen] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const filteredPoints = useMemo(
     () =>
@@ -34,19 +39,21 @@ export function MapExplorer({ points }: MapExplorerProps) {
     [points, search, selectedRegion, selectedType]
   );
 
+  const activePointId = filteredPoints.find((point) => point.id === selectedPointId)?.id ?? null;
+
   return (
-    <div className="relative h-[calc(100vh-5rem)] overflow-hidden bg-slate-100">
+    <div className="relative h-[calc(100dvh-5rem)] overflow-hidden bg-slate-100">
       <div className="absolute inset-0">
         <KyrgyzstanMap
           points={filteredPoints}
-          selectedPointId={selectedPointId}
-          onPointSelect={(point) => setSelectedPointId(point.id)}
+          selectedPointId={activePointId}
+          onPointSelect={selectPoint}
           className="h-full w-full"
         />
       </div>
 
       <div className="pointer-events-none absolute inset-y-4 left-4 z-[20] hidden w-[320px] lg:block">
-        <div className="pointer-events-auto h-full max-h-[calc(100vh-7rem)]">
+        <div className="pointer-events-auto h-full max-h-[calc(100dvh-7rem)]">
           <MapSidebar
             points={filteredPoints}
             search={search}
@@ -55,7 +62,7 @@ export function MapExplorer({ points }: MapExplorerProps) {
             onSearchChange={setSearch}
             onTypeChange={setSelectedType}
             onRegionChange={setSelectedRegion}
-            onPointSelect={(point) => setSelectedPointId(point.id)}
+            onPointSelect={selectPoint}
           />
         </div>
       </div>
@@ -65,13 +72,16 @@ export function MapExplorer({ points }: MapExplorerProps) {
           <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
             <button
               className="flex w-full items-center justify-center gap-2 py-3 text-sm font-semibold text-slate-600"
+              type="button"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-map-sidebar"
               onClick={() => setMobileOpen((value) => !value)}
             >
-              <span className="h-1.5 w-14 rounded-full bg-slate-300" />
+              {t('mapPage.title')}
               <ChevronUp className={`h-4 w-4 transition ${mobileOpen ? '' : 'rotate-180'}`} />
             </button>
             {mobileOpen ? (
-              <div className="h-[55vh] p-3 pt-0">
+              <div id="mobile-map-sidebar" className="h-[55dvh] p-3 pt-0">
                 <MapSidebar
                   points={filteredPoints}
                   search={search}
@@ -81,7 +91,7 @@ export function MapExplorer({ points }: MapExplorerProps) {
                   onTypeChange={setSelectedType}
                   onRegionChange={setSelectedRegion}
                   onPointSelect={(point) => {
-                    setSelectedPointId(point.id);
+                    selectPoint(point);
                     setMobileOpen(false);
                   }}
                 />

@@ -20,14 +20,14 @@ import {
   paginate,
   parseTourSearchParams,
   sortTours,
-  filterTours,
-  formatReadableDate
+  filterTours
 } from '@/lib/utils';
 import { formatReadableDateByLocale, sortLabelsByLocale } from '@/lib/i18n';
 
+const TOURS_PER_PAGE = 9;
+
 interface ToursExplorerProps {
   tours: Tour[];
-  initialFilters: TourFilterState;
 }
 
 function FilterDrawer({
@@ -77,25 +77,25 @@ function FilterDrawer({
   );
 }
 
-export function ToursExplorer({ tours, initialFilters }: ToursExplorerProps) {
+export function ToursExplorer({ tours }: ToursExplorerProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const { locale, t } = useSitePreferences();
   const filters = useMemo(
-    () => parseTourSearchParams(Object.fromEntries(searchParams.entries())) || initialFilters,
-    [initialFilters, searchParams]
+    () => parseTourSearchParams(Object.fromEntries(searchParams.entries())),
+    [searchParams]
   );
   const counts = useMemo(() => getCategoryCounts(tours), [tours]);
   const filteredTours = useMemo(() => filterTours(tours, filters), [filters, tours]);
   const sortedTours = useMemo(() => sortTours(filteredTours, filters.sort), [filteredTours, filters.sort]);
-  const pageTours = useMemo(() => paginate(sortedTours, filters.page, 9), [sortedTours, filters.page]);
-  const totalPages = Math.max(1, Math.ceil(sortedTours.length / 9));
+  const totalPages = Math.max(1, Math.ceil(sortedTours.length / TOURS_PER_PAGE));
+  const page = Math.min(filters.page, totalPages);
+  const pageTours = paginate(sortedTours, page, TOURS_PER_PAGE);
 
   const updateFilters = (updater: (current: TourFilterState) => TourFilterState) => {
     const next = updater(filters);
-    const safeNext = { ...next, page: Math.max(1, next.page) };
-    const query = buildTourQueryString(safeNext);
+    const query = buildTourQueryString(next);
     router.replace(query ? `/tours?${query}` : '/tours', { scroll: false });
   };
 
@@ -203,8 +203,18 @@ export function ToursExplorer({ tours, initialFilters }: ToursExplorerProps) {
             </div>
           </div>
 
-          <TourGrid tours={pageTours} />
-          <Pagination page={filters.page} totalPages={totalPages} onPageChange={(page) => updateFilters((current) => ({ ...current, page }))} />
+          <div id="tour-results" className="scroll-mt-8">
+            {pageTours.length ? <TourGrid tours={pageTours} /> : (
+              <p role="status" className="rounded-[2rem] border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+                {t('tours.empty')}
+              </p>
+            )}
+          </div>
+          <Pagination page={page} totalPages={totalPages} onPageChange={(nextPage) => {
+            const query = buildTourQueryString({ ...filters, page: nextPage });
+            router.push(query ? `/tours?${query}` : '/tours', { scroll: false });
+            document.getElementById('tour-results')?.scrollIntoView();
+          }} />
         </div>
       </div>
 

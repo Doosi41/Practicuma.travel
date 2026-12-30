@@ -232,61 +232,76 @@ export function FloatingAIAssistant() {
 
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-[65] flex items-end gap-3">
-        {open ? (
-          <div className="hidden rounded-full border border-primary/15 bg-white/90 px-4 py-2 text-sm font-semibold text-slate-700 shadow-card backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 lg:block">
-            {content.subtitle}
-          </div>
-        ) : null}
-        <button
-          type="button"
-          aria-label={content.open}
-          onClick={() => setOpen((current) => !current)}
-          className="group flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary via-[#2D94B8] to-mint text-white shadow-2xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(37,99,235,0.35)] focus:outline-none focus:ring-4 focus:ring-primary/25"
-        >
-          <BotMessageSquare className="h-7 w-7 transition duration-300 group-hover:scale-110" />
-        </button>
-      </div>
-
-      <aside
-        className={cn(
-          'fixed bottom-24 right-4 z-[64] flex w-[calc(100vw-2rem)] max-w-[420px] origin-bottom-right flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.22)] transition-all duration-300 dark:border-slate-800 dark:bg-slate-900',
-          open ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
-        )}
-        aria-hidden={!open}
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-gradient-to-r from-primary via-[#2D94B8] to-mint px-5 py-4 text-white dark:border-slate-800">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]">
-              <Sparkles className="h-3.5 w-3.5" />
-              AI
+      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-[65]">
+        <div className="container-shell flex items-end justify-end gap-3">
+          {open ? (
+            <div className="hidden rounded-full border border-primary/15 bg-white/90 px-4 py-2 text-sm font-semibold text-slate-700 shadow-card backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 lg:block">
+              {content.subtitle}
             </div>
-            <h3 className="mt-3 font-heading text-2xl font-extrabold">{content.title}</h3>
-            <p className="mt-1 text-sm text-white/80">{content.subtitle}</p>
-          </div>
+          ) : null}
           <button
             type="button"
-            onClick={() => setOpen(false)}
-            aria-label="Close AI chat"
-            className="rounded-full border border-white/20 bg-white/10 p-2 text-white transition hover:bg-white/20"
+            aria-label={content.open}
+            aria-expanded={open}
+            aria-controls="floating-ai-panel"
+            onClick={() => setOpen((current) => !current)}
+            className="group pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary via-[#2D94B8] to-mint text-white shadow-2xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(37,99,235,0.35)] focus:outline-none focus:ring-4 focus:ring-primary/25"
           >
-            <X className="h-5 w-5" />
+            <BotMessageSquare className="h-7 w-7 transition duration-300 group-hover:scale-110" />
           </button>
         </div>
+      </div>
 
-        <div ref={scrollRef} className="flex max-h-[60vh] flex-1 flex-col gap-4 overflow-y-auto bg-slate-50/80 px-4 py-4 dark:bg-slate-950/60">
-          {messages.map((message) => (
-            <div key={message.id} className={cn('flex', message.role === 'user' ? 'justify-end' : 'justify-start')}>
-              <div
-                className={cn(
-                  'max-w-[92%] rounded-[1.5rem] px-4 py-3 text-sm leading-6 shadow-soft',
-                  message.role === 'user'
-                    ? 'rounded-br-md bg-primary text-white'
-                    : 'rounded-bl-md bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-200'
-                )}
+      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[64]">
+        <div className="container-shell flex justify-end">
+          <aside
+            id="floating-ai-panel"
+            className={cn(
+              'flex w-full max-w-[420px] origin-bottom-right flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.22)] transition-all duration-300 dark:border-slate-800 dark:bg-slate-900',
+              open ? 'visible pointer-events-auto translate-y-0 opacity-100' : 'invisible translate-y-6 opacity-0'
+            )}
+            aria-hidden={!open}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-gradient-to-r from-primary via-[#2D94B8] to-mint px-5 py-4 text-white dark:border-slate-800">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  AI
+                </div>
+                <h3 className="mt-3 font-heading text-2xl font-extrabold">{content.title}</h3>
+                <p className="mt-1 text-sm text-white/80">{content.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close AI chat"
+                className="rounded-full border border-white/20 bg-white/10 p-2 text-white transition hover:bg-white/20"
               >
-                <p>{message.text}</p>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
+<<<<<<< HEAD
+            <div ref={scrollRef} className="flex max-h-[60vh] flex-1 flex-col gap-4 overflow-y-auto bg-slate-50/80 px-4 py-4 dark:bg-slate-950/60">
+              {messages.map((message) => (
+                <div key={message.id} className={cn('flex', message.role === 'user' ? 'justify-end' : 'justify-start')}>
+                  <div
+                    className={cn(
+                      'max-w-[92%] rounded-[1.5rem] px-4 py-3 text-sm leading-6 shadow-soft',
+                      message.role === 'user'
+                        ? 'rounded-br-md bg-primary text-white'
+                        : 'rounded-bl-md bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                    )}
+                  >
+                    <p>{message.text}</p>
+
+                    {message.recommendations?.length ? (
+                      <div className="mt-4 space-y-3">
+                        {message.recommendations.slice(0, 3).map((item, index) => (
+                          <article
+                            key={item.tourId}
+                            className="rounded-[1.25rem] border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950"
+=======
                 {message.recommendations?.length ? (
                   <div className="mt-4 space-y-3">
                     {message.recommendations.slice(0, 3).map((item, index) => (
@@ -317,95 +332,122 @@ export function FloatingAIAssistant() {
                             href={`/tours/detail/?slug=${encodeURIComponent(item.slug)}`}
                             onClick={() => setOpen(false)}
                             className="shrink-0 text-xs font-semibold text-primary transition hover:opacity-80"
+>>>>>>> team/main
                           >
-                            {content.openTour}
-                          </Link>
-                        </div>
-                      </article>
-                    ))}
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <Badge variant="primary">#{index + 1}</Badge>
+                                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">{item.duration}</span>
+                                </div>
+                                <h4 className="mt-2 font-bold text-slate-900 dark:text-white">{item.title}</h4>
+                                <p className="mt-1 text-xs text-slate-500">{item.location}</p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400">{content.price}</p>
+                                <p className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
+                                  {formatCurrencyByLocale(item.price, item.currency, locale)}
+                                </p>
+                              </div>
+                            </div>
+                            <p className="mt-3 text-xs leading-5 text-slate-600 dark:text-slate-300">{item.reason}</p>
+                            <div className="mt-3 flex items-center justify-between gap-3">
+                              <span className="line-clamp-1 text-xs text-slate-500">{item.shortDescription}</span>
+                              <Link
+                                href={`/tours/${item.slug}`}
+                                onClick={() => setOpen(false)}
+                                className="shrink-0 text-xs font-semibold text-primary transition hover:opacity-80"
+                              >
+                                {content.openTour}
+                              </Link>
+                            </div>
+                          </article>
+                        ))}
 
-                    {message.source ? (
-                      <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400">
-                        {content.source}: {message.source === 'ollama' ? content.sourceOllama : content.sourceFallback}
+                        {message.source ? (
+                          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400">
+                            {content.source}: {message.source === 'ollama' ? content.sourceOllama : content.sourceFallback}
+                          </div>
+                        ) : null}
                       </div>
                     ) : null}
                   </div>
-                ) : null}
+                </div>
+              ))}
+
+              {loading ? (
+                <div className="flex justify-start">
+                  <div className="inline-flex items-center gap-2 rounded-[1.25rem] rounded-bl-md bg-white px-4 py-3 text-sm font-medium text-slate-600 shadow-soft dark:bg-slate-900 dark:text-slate-200">
+                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    {content.sending}
+                  </div>
+                </div>
+              ) : null}
+
+              {!loading && messages.length <= 1 ? (
+                <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-white/80 px-4 py-4 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                  {content.empty}
+                </div>
+              ) : null}
+            </div>
+
+            <div className="border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-3 flex flex-wrap gap-2">
+                {content.prompts.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => {
+                      void submitPrompt(suggestion);
+                    }}
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/20 hover:text-primary dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+
+              {error ? <p className="mb-3 text-xs font-medium text-rose-500">{error}</p> : null}
+
+              <div className="flex gap-3">
+                <textarea
+                  value={prompt}
+                  onChange={(event) => setPrompt(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' && !event.shiftKey) {
+                      event.preventDefault();
+                      void submitPrompt();
+                    }
+                  }}
+                  placeholder={content.placeholder}
+                  className="min-h-[92px] flex-1 resize-none rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                />
+                <Button
+                  type="button"
+                  className="self-end"
+                  onClick={() => {
+                    void submitPrompt();
+                  }}
+                  disabled={loading || !prompt.trim()}
+                  iconLeft={loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <SendHorizonal className="h-4 w-4" />}
+                >
+                  {loading ? content.sending : content.send}
+                </Button>
+              </div>
+
+              <div className="mt-3 flex justify-end">
+                <Link
+                  href="/tours"
+                  onClick={() => setOpen(false)}
+                  className="text-xs font-semibold text-primary transition hover:opacity-80"
+                >
+                  {content.allTours}
+                </Link>
               </div>
             </div>
-          ))}
-
-          {loading ? (
-            <div className="flex justify-start">
-              <div className="inline-flex items-center gap-2 rounded-[1.25rem] rounded-bl-md bg-white px-4 py-3 text-sm font-medium text-slate-600 shadow-soft dark:bg-slate-900 dark:text-slate-200">
-                <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                {content.sending}
-              </div>
-            </div>
-          ) : null}
-
-          {!loading && messages.length <= 1 ? (
-            <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-white/80 px-4 py-4 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-              {content.empty}
-            </div>
-          ) : null}
+          </aside>
         </div>
-
-        <div className="border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <div className="mb-3 flex flex-wrap gap-2">
-            {content.prompts.map((suggestion) => (
-              <button
-                key={suggestion}
-                type="button"
-                onClick={() => {
-                  void submitPrompt(suggestion);
-                }}
-                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/20 hover:text-primary dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
-              >
-                {suggestion}
-              </button>
-            ))}
-          </div>
-
-          {error ? <p className="mb-3 text-xs font-medium text-rose-500">{error}</p> : null}
-
-          <div className="flex gap-3">
-            <textarea
-              value={prompt}
-              onChange={(event) => setPrompt(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' && !event.shiftKey) {
-                  event.preventDefault();
-                  void submitPrompt();
-                }
-              }}
-              placeholder={content.placeholder}
-              className="min-h-[92px] flex-1 resize-none rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-            />
-            <Button
-              type="button"
-              className="self-end"
-              onClick={() => {
-                void submitPrompt();
-              }}
-              disabled={loading || !prompt.trim()}
-              iconLeft={loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <SendHorizonal className="h-4 w-4" />}
-            >
-              {loading ? content.sending : content.send}
-            </Button>
-          </div>
-
-          <div className="mt-3 flex justify-end">
-            <Link
-              href="/tours"
-              onClick={() => setOpen(false)}
-              className="text-xs font-semibold text-primary transition hover:opacity-80"
-            >
-              {content.allTours}
-            </Link>
-          </div>
-        </div>
-      </aside>
+      </div>
     </>
   );
 }
