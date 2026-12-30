@@ -5,7 +5,6 @@ import type { ReactNode } from 'react';
 import { FloatingAIAssistant } from '@/components/ai/FloatingAIAssistant';
 import { YandexMetrika } from '@/components/analytics/YandexMetrika';
 import { AuthProvider } from '@/components/auth/AuthProvider';
-import { AdvertisingDialog } from '@/components/layout/AdvertisingDialog';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { ScrollNavigation } from '@/components/layout/ScrollNavigation';
@@ -34,7 +33,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <div className="min-h-screen pt-20">{children}</div>
             <Footer />
             <FloatingAIAssistant />
-            <AdvertisingDialog />
           </AuthProvider>
         </SitePreferencesProvider>
 
