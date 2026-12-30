@@ -19,7 +19,8 @@ const categoryLabels: Record<Tour['category'], string> = {
   weekend: 'тур выходного дня',
   kyrgyzstan: 'тур по Кыргызстану',
   trekking: 'треккинг',
-  cultural: 'культурный тур'
+  cultural: 'культурный тур',
+  international: 'зарубежом'
 };
 
 const difficultyLabels: Record<Tour['difficulty'], string> = {

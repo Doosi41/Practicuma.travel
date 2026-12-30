@@ -48,3 +48,25 @@ model Tour {
 
 
 }
+
+model User {
+  id String @id @onCreate(uuid())
+  name          String
+  email         String                 @unique
+  passwordHash  String
+  role          String                 @default("traveler")
+  createdAt     DateTime               @default(now())
+ sessions       Session[]
+
+}
+
+model Session {
+  tokenHash String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}

@@ -6,11 +6,11 @@ interface RawTour {
     id: string;
     title: string;
     slug: string;
-    category: 'burning' | 'weekend' | 'kyrgyzstan' | 'trekking' | 'cultural';
+    category: 'burning' | 'weekend' | 'kyrgyzstan' | 'trekking' | 'cultural' | 'international';
     description: string;
     shortDescription: string;
-    price?: number | undefined;
-    currency: 'KGS' | 'USD';
+    price?: number | null | undefined;
+    currency: string;
     duration: string;
     difficulty?: 'easy' | 'medium' | 'hard' | undefined;
     groupSize: { min: number; max: number };
@@ -107,7 +107,11 @@ export function mapDbToTour(dbTour: Tour): RawTour {
         duration: dbTour.duration?? '',
         location: dbTour.location,
         startDate: dbTour.startDate?? '',
+<<<<<<< HEAD
         price: dbTour.price ?? undefined,
+=======
+        price: dbTour.price ?? null,
+>>>>>>> team/main
         endDate: dbTour.endDate ?? dbTour.startDate?? '',
         difficulty: (dbTour.difficulty || 'medium') as RawTour ['difficulty'],
         organizerName: dbTour.organizerName ?? undefined,

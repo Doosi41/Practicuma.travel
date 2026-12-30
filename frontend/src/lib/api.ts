@@ -1,6 +1,6 @@
 import type { Tour } from './types'
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000'
+const API_BASE = process.env.NEXT_PUBLIC_API_URL
 export async function getAllTours() {
     const res = await fetch(`${API_BASE}/api/tours`)
     if (!res.ok) throw new Error(`Ошибка сети: ${res.status}`)

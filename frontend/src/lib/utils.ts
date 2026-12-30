@@ -12,7 +12,8 @@ export const tourCategoryLabels: Record<Tour['category'], string> = {
   weekend: 'Выходные',
   kyrgyzstan: 'Кыргызстан',
   trekking: 'Треккинг',
-  cultural: 'Культурные'
+  cultural: 'Культурные',
+  international: 'Зарубежные'
 };
 
 export const difficultyLabels: Record<Tour['difficulty'], string> = {
@@ -165,7 +166,7 @@ export const parseTourSearchParams = (params: Record<string, string | string[] |
 
   return {
     category: parseArrayParam(params.category).filter((value): value is Tour['category'] =>
-      ['burning', 'weekend', 'kyrgyzstan', 'trekking', 'cultural'].includes(value)
+      ['burning', 'weekend', 'kyrgyzstan', 'trekking', 'cultural', 'international'].includes(value)
     ),
     priceMin: Number.isFinite(priceMin) ? priceMin : defaults.priceMin,
     priceMax: Number.isFinite(priceMax) ? priceMax : defaults.priceMax,
@@ -252,7 +253,7 @@ export const filterTours = (items: Tour[], filters: TourFilterState) =>
       return false;
     }
 
-    if (tour.price < filters.priceMin || tour.price > filters.priceMax) {
+    if (tour.price !== null && (tour.price < filters.priceMin || tour.price > filters.priceMax )) {
       return false;
     }
 
@@ -307,11 +308,11 @@ export const sortTours = (items: Tour[], sort: TourSort) => {
   const cloned = [...items];
 
   if (sort === 'price-asc') {
-    return cloned.sort((a, b) => a.price - b.price);
+    return cloned.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || 0);
   }
 
   if (sort === 'price-desc') {
-    return cloned.sort((a, b) => b.price - a.price);
+    return cloned.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
   }
 
   if (sort === 'rating') {
@@ -344,7 +345,8 @@ export const getCategoryCounts = (items: Tour[]) =>
       weekend: 0,
       kyrgyzstan: 0,
       trekking: 0,
-      cultural: 0
+      cultural: 0,
+      international: 0
     }
   );
 

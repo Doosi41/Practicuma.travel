@@ -2,11 +2,11 @@ export interface Tour {
   id: string;
   title: string;
   slug: string;
-  category: 'burning' | 'weekend' | 'kyrgyzstan' | 'trekking' | 'cultural';
+  category: 'burning' | 'weekend' | 'kyrgyzstan' | 'trekking' | 'cultural' | 'international';
   description: string;
   shortDescription: string;
-  price: number;
-  currency: 'KGS' | 'USD';
+  price: number | null;
+  currency: string;
   duration: string;
   difficulty: 'easy' | 'medium' | 'hard';
   groupSize: { min: number; max: number };
@@ -123,7 +123,7 @@ export interface BookingRecord {
   tourTitle: string;
   travelDate: string;
   people: number;
-  total: number;
+  total: number | null;
   currency: Tour['currency'];
   bookedAt: string;
   userEmail: string;
@@ -153,7 +153,7 @@ export interface AIRecommendation {
   tourId: string;
   slug: string;
   title: string;
-  price: number;
+  price: number | null;
   currency: Tour['currency'];
   duration: string;
   location: string;

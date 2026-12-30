@@ -29,7 +29,7 @@ export function BookingWidget({ tour }: BookingWidgetProps) {
   const [personal, setPersonal] = useState({ name: '', email: '', phone: '' });
   const [participants, setParticipants] = useState<Array<{ name: string; age: string }>>([]);
   const [openAfterAuth, setOpenAfterAuth] = useState(false);
-  const total = useMemo(() => people * tour.price, [people, tour.price]);
+  const total = useMemo(() => (tour.price === null ? null: people * tour.price), [people, tour.price]);
 
   useEffect(() => {
     setParticipants((current) => Array.from({ length: people }, (_, index) => current[index] ?? { name: '', age: '' }));
@@ -199,7 +199,7 @@ export function BookingWidget({ tour }: BookingWidgetProps) {
         <div className="space-y-2">
           <p className="text-sm uppercase tracking-[0.18em] text-slate-400">{labels.from}</p>
           <h3 className="font-heading text-4xl font-extrabold text-dark">{formatCurrencyByLocale(tour.price, tour.currency, locale)}</h3>
-          <p className="text-sm text-slate-500">{labels.perPerson}</p>
+          { tour.price ? <p className="text-sm text-slate-500">{labels.perPerson}</p>: null }
         </div>
         <div className="space-y-4">
           <label className="space-y-2 text-sm font-semibold text-slate-700">

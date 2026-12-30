@@ -177,13 +177,13 @@ export function TourDetail({ tour }: TourDetailProps) {
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="space-y-8">
             <section className="space-y-4">
-              <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <div className={ `grid gap-4 ${tour.images.length > 1 ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}` }>
                 <button
                   type="button"
-                  className="relative h-[420px] overflow-hidden rounded-[2rem]"
+                  className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] bg-slate-100 dark:bg-slate-800"
                   onClick={() => setOpenImage(tour.images[0])}
                 >
-                  <Image src={tour.images[0]} alt={tour.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 66vw" />
+                  <Image src={tour.images[0]} alt={tour.title} fill className="object-contain" sizes="(max-width: 1024px) 100vw, 66vw" />
                 </button>
                 <div className="grid grid-cols-2 gap-4">
                   {tour.images.slice(1, 5).map((image) => (
@@ -221,7 +221,7 @@ export function TourDetail({ tour }: TourDetailProps) {
                       </span>
                     </div>
                     <span>
-                      {formatCurrencyByLocale(tour.price, tour.currency, locale)} {content.perPerson}
+                      {formatCurrencyByLocale(tour.price, tour.currency, locale)} {tour.price ? content.perPerson: null}
                     </span>
                   </div>
                 </div>
