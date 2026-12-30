@@ -233,3 +233,7 @@ html.dark select {
     @apply inline-flex rounded-full bg-primary/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary;
   }
 }
+:root {
+  --font-body: 'Inter Variable';
+  --font-heading: 'Plus Jakarta Sans Variable';
+}

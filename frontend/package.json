@@ -9,6 +9,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
     "@types/leaflet": "^1.9.8",
     "@types/leaflet.markercluster": "^1.5.5",
     "autoprefixer": "^10.4.19",
