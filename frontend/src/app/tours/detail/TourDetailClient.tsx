@@ -30,6 +30,11 @@ export default function TourDetailClient() {
 
 
     }, [slug])
+
+    useEffect(() => {
+    if (tour) document.title = `${tour.title.split('|')[0]?.trim()} | Practicuma Travel`
+    }, [tour])
+
     if (isLoading) return <div>Загрузка</div>
     if (errText) return <div>{errText}</div>
     if (!tour) return <div>Тур не найден</div>

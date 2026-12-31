@@ -57,19 +57,26 @@ function resolveTourCategory(tags: string[] | null | undefined, title: string, l
 }
 
 const DAY_WORDS: [RegExp, number][] = [
+    [/(однодневн|один день)/i, 1],
     [/(двухднев|два дня)/i, 2],
     [/(тр[её]хднев|три дня)/i, 3],
     [/(четыр[её]хднев|четыре дня)/i, 4],
     [/(пятиднев|пять дней)/i, 5],
 ]
 
-function calculateDuration(title: string, startDate: string | null, endDate: string | null): string {
+function calculateDuration(title: string, description: string, startDate: string | null, endDate: string | null): string {
     let days = 1
+    const intro = description.slice(0, 200)
+
     const byNumber = title.match(/(\d+)\s*-?\s*(дн(?:ев|я|ей)|день)/i)
     const byWord = DAY_WORDS.find(([pattern]) => pattern.test(title))
+    const introNumber = intro.match(/(\d+)\s*дн(?:я|ей)\s*[\/,и]\s*\d+\s*ноч/i)
+    const introWord = DAY_WORDS.find(([pattern]) => pattern.test(intro))
 
     if (byNumber && Number(byNumber[1]) > 0) days = Number(byNumber[1])
     else if (byWord) days = byWord[1]
+    else if (introNumber) days = Number(introNumber[1])
+    else if (introWord) days = introWord[1]
     else if (startDate && endDate) {
         // считаем календарные дни, время суток отбрасываем
         const startMs = Date.parse(startDate.slice(0, 10))
@@ -108,7 +115,7 @@ export function mapPracticumaTourToDb(raw: PracticumaTour) {
         organizerPhone: raw.organizer?.phone || null,
         organizerTelegram: raw.organizer?.telegram ?? null,
         guide: JSON.stringify({ name: raw.organizer?.name ?? '', photo: raw.organizer?.avatar ?? '' }),
-        duration: calculateDuration(raw.title, raw.start_date, raw.end_date)
+        duration: calculateDuration(raw.title, htmlToText(raw.description), raw.start_date, raw.end_date)
     }
 
 }

@@ -2,7 +2,7 @@ import { db } from '../prisma/db'
 import type { Models } from '../prisma/contract'
 type Tour = Models.public_Tour
 
-interface RawTour {
+export interface RawTour {
     id: string;
     title: string;
     slug: string;

@@ -15,11 +15,24 @@ import './globals.css';
 
 
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://travel.practicuma.online';
+const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Practicuma Travel';
 
+const title = `${siteName}: туры по Кыргызстану с ценами и датами`;
+const description = 'Платформа туризма Кыргызстана: контент, туры, карта и бронирование в одном интерфейсе.';
 
 export const metadata: Metadata = {
-  title: 'Practicuma Travel',
-  description: 'Платформа туризма Кыргызстана: контент, туры, карта и бронирование в одном интерфейсе.'
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: '/',
+    siteName,
+    type: 'website',
+    images: ['/og-image.svg']
+  }
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

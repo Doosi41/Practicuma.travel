@@ -4,7 +4,7 @@ import express, { Request, Response, NextFunction } from 'express'
 import path from 'path'
 import fs from 'fs'
 import { syncPracticumaTours } from './services/practicuma.service'
-
+import { createSeoRouter } from './routes/seo.routes'
 import { toursRouter } from './routes/tours.routes'
 import { mapPointsRouter } from './routes/map-points.routes'
 import { contentRouter } from './routes/content.routes'
@@ -36,7 +36,7 @@ app.use('/api', (req: Request, res: Response ) => {
     res.status(404)
     res.json( {error: 'Маршрут не найден'} )
 })
-
+app.use(createSeoRouter(staticDir))
 app.use(express.static(staticDir))
 const notFoundPage = path.join(staticDir, '404.html')
 app.use((req: Request, res: Response) => { 
